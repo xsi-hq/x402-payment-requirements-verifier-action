@@ -1,0 +1,19 @@
+name: Run x402 Payment Requirements Verifier
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: result
+        uses: xsi-hq/x402-payment-requirements-verifier-action@v1
+        with:
+          apify-token: ${{ secrets.APIFY_TOKEN }}
+          urls: |
+            https://example.com
+      - uses: actions/upload-artifact@v4
+        with:
+          name: x402-requirements
+          path: x402-requirements
